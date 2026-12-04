@@ -1,0 +1,68 @@
+<!-- 📡 Signals → https://194-242-56-10.sslip.io/m/gh -->
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} · Constella</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='4' fill='%23F4D35E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{asset "explorer.css"}}">
+</head>
+<body>
+<div class="netband" role="status"><div class="wrap">
+  {{if eq network "mainnet"}}
+    <span class="net-name">Mainnet</span>
+    <span class="net-note">production network — verify the chain id shown here against your node before trusting this data.</span>
+  {{else}}
+    <span class="net-name">Testnet</span>
+    <span class="net-note">coins have no value and the chain is reset without notice.</span>
+  {{end}}
+  <span class="net-id">chain <code>{{chainID}}</code></span>
+</div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">{{glyph 6}}Constella</a>
+  <!-- indicator only: shows which network this explorer is following, not a
+       navigation control. There is nowhere else here to go, so it is not
+       wired to anything. -->
+  <div class="netsel">
+    <select aria-label="Network shown by this explorer">
+      <option value="testnet" {{if eq network "mainnet"}}disabled{{else}}selected{{end}}>Testnet{{if eq network "mainnet"}} — not connected{{end}}</option>
+      <option value="mainnet" {{if eq network "mainnet"}}selected{{else}}disabled{{end}}>Mainnet{{if ne network "mainnet"}} — not launched{{end}}</option>
+    </select>
+  </div>
+  <nav aria-label="Primary"><a href="/">Overview</a>{{if .Observatory}}<a href="/observatory">Observatory</a>{{end}}<a href="/records">Records</a><a href="https://stats.catasterism.xyz">Stats</a></nav>
+  <form class="search" action="/search" role="search">
+    <input name="q" aria-label="Search" placeholder="Height, share id or address" autocomplete="off">
+  </form>
+  {{if eq .Title "Observatory"}}<span id="ledger-status" class="pulse">Proof verification · not payment finality</span>{{else}}{{template "ledger-status" .}}{{end}}
+</div></header>
+<main class="wrap" id="live">{{template "main" .}}</main>
+<footer><div class="wrap">
+  Explorer state rebuilt independently from raw shares.
+  {{template "peer-status" .}}
+  <a href="https://stats.catasterism.xyz">Network stats</a>.
+  JSON at <a href="/api/stats">/api/stats</a>. Try <code>curl</code> on this address.
+</div></footer>
+<script src="{{asset "explorer.js"}}" defer></script>
+</body>
+</html>{{end}}
+
+{{define "ledger-status"}}<span id="ledger-status" role="status">
+  {{if eq .Stats.Meta.check "ok"}}<span class="pulse">Ledger verified at share <b>{{num .Stats.Meta.check_height}}</b></span>
+  {{else if eq .Stats.Meta.check "sample"}}<span class="pulse">Ledger sample verified at share <b>{{num .Stats.Meta.check_height}}</b> ({{.Stats.Meta.check_count}} of {{.Stats.Meta.check_total}}, rotating)</span>
+  {{else if eq .Stats.Meta.check "pending"}}<span class="pulse">Ledger verification pending</span>
+  {{else if eq .Stats.Meta.check "stale"}}<span class="pulse bad">Ledger verification stale · last checked at share <b>{{num .Stats.Meta.check_height}}</b></span>
+  {{else if .Stats.Meta.check}}<span class="pulse bad">Ledger differs from node: {{.Stats.Meta.check}}</span>
+  {{else}}<span class="pulse">Cross-checking ledger with node</span>{{end}}
+  {{if .Stats.Meta.check}}{{with .Stats.Meta.check_at}}{{$at := .}}{{with checkAge .}}
+    <span class="pulse"> · <time datetime="{{$at}}" title="Checked at {{$at}}" aria-live="off">{{.}}</time></span>
+  {{end}}{{end}}{{end}}
+</span>{{end}}
+
+{{define "peer-status"}}<span id="peer-status" role="status">{{if eq .Stats.Meta.peer "false"}}<span class="pulse bad">Not connected to a node.</span>{{end}}</span>{{end}}
+
+{{define "refresh"}}
+<main id="live">{{template "main" .}}</main>
+{{template "ledger-status" .}}
+{{template "peer-status" .}}
+{{end}}

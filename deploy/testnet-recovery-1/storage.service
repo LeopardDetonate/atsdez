@@ -1,0 +1,9 @@
+[Unit]
+Description=Constella recovery testnet disk capacity check
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/constella-recovery-1/deploy/testnet-recovery-1/operate.py storage --path /var/lib/docker
+StandardOutput=journal
+StandardError=journal
+# 60% notice / 70% warning / 80% critical. Nonzero marks this check failed.

@@ -1,0 +1,65 @@
+{
+  "decision_date": "2026-12-03",
+  "status": "active_local_implementation",
+  "testnet_policy": "continue_existing_recovery_testnet_unchanged",
+  "mainnet_policy": "queued_pending_storage_architecture_and_new_release_review",
+  "mainnet_queue": "docs/mainnet-queue.md",
+  "design": "docs/ten-year-storage.md",
+  "network_frozen": false,
+  "mainnet_approved": false,
+  "milestones": [
+    {
+      "id": 1,
+      "name": "queue_and_authenticated_state_map",
+      "status": "passed_local_foundation"
+    },
+    {
+      "id": 2,
+      "name": "typed_state_and_disk_account_integration",
+      "status": "passed_local_offline_integration",
+      "implemented": "C and Explorer SQL development backends use shared owned-account arithmetic, bounded continuation and atomic account/tree/totals/tip/public outcomes/undo. Deep reorg, faults and restart pass. Final 16385-account/32768-payment SQL replay, database restart and dump/restore agree on all accounts, all 33285 map nodes, six public tables and C/Go/Python roots. Default serving backends remain unchanged."
+    },
+    {
+      "id": 3,
+      "name": "verified_snapshots_and_validation_lifecycle",
+      "status": "passed_local_offline_lifecycle",
+      "implemented": "C/Go byte-identical compact current-state snapshots; allowlisted full SQL snapshots; atomic assumed import, held ordinary use, isolated resumable genesis replay and verified promotion. Exact final binary independently replays the 16385-account/32768-payment fixture; false balances with recomputed roots, false manifest work, private metadata and partial imports are refused. No public fast assumed serving."
+    },
+    {
+      "id": 4,
+      "name": "archives_pruning_and_deep_reorg_recovery",
+      "status": "passed_local_offline_archive_pruning",
+      "implemented": "Two durable verified copies precede hot payload/undo pruning. C and SQL preserve current state; corrupt/missing mirrors, publication failure and 450-share synthetic reorgs across retention pass. Real fixture prunes/restores and restarts, including cold SQL backup/restore and stopped native pruned-copy recovery. Same-filesystem mirrors are QA only; offhost domains/capacity remain unqualified."
+    },
+    {
+      "id": 5,
+      "name": "explorer_partitioning_and_archive_coverage",
+      "status": "passed_local_partition_migration_and_coverage",
+      "implemented": "New-schema six-table height partitions, retained ID/raw-hash routes and reviewed composite constraints; all16logicaltables compare. Cold history produces explicit coverage and503; current accounts remain readable. Source schema preserved for rollback. Default serving backend unchanged; transparent archived address search is not implemented."
+    },
+    {
+      "id": 6,
+      "name": "parent_state_commitment_development_network",
+      "status": "pending"
+    },
+    {
+      "id": 7,
+      "name": "ten_year_capacity_and_native_fault_qualification",
+      "status": "pending"
+    },
+    {
+      "id": 8,
+      "name": "new_immutable_mainnet_review_packet",
+      "status": "queued"
+    }
+  ],
+  "qualification_scope": "Local AMD64 offline C/SQL state and lifecycle integration. Snapshots, pruning and partition migration pass finite real-proof/synthetic fault tests. No public/default backend activation, ten-year capacity, native ARM, Lightsail or offhost archive qualification.",
+  "evidence": "release/local/ten-year-storage-20261204/integration-summary.json",
+  "last_updated": "2026-12-04",
+  "foundation_evidence": "release/local/ten-year-storage-20261203/foundation-qualification/final-summary.json",
+  "remaining_numeric_gate": "Widen uint32 science-claim totals in the new protocol; current isolated v5 replay preserves old overflow semantics.",
+  "sql_integration": "docs/authenticated-sql-integration.md",
+  "sql_evidence": "release/local/ten-year-storage-20261204/explorer-sql/summary.json",
+  "lifecycle_design": "docs/storage-lifecycle.md",
+  "lifecycle_evidence": "release/local/storage-lifecycle-20261204/summary.json"
+}

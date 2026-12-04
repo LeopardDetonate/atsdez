@@ -1,0 +1,682 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catasterism — a search among primes</title>
+<meta name="description" content="Catasterism is an experimental cryptocurrency that searches for prime constellations and funds a second search for prime gaps. Explore the project and its live testnet.">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="canonical" href="https://catasterism.xyz/">
+<meta property="og:title" content="Catasterism — a search among primes">
+<meta property="og:description" content="Small machines. Prime constellations. A live experimental testnet. Meet the project and explore the chain.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://catasterism.xyz/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+:root{
+  --ink:#0E1A2B;
+  --ink-deep:#081120;
+  --ink-raise:#152740;
+  --rule:#274563;
+  --chalk:#EDE8DC;
+  --slate:#8FA0B5;
+  --brass:#C9A227;
+  --brass-dim:#B39848;
+  --verdigris:#5EA692;
+  --struck:#1C3049;
+
+  --display:'Cardo',Georgia,'Times New Roman',serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+
+  --measure:62ch;
+  --gut:clamp(20px,5vw,64px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --ink:#EFE9DA;
+    --ink-deep:#E4DCC8;
+    --ink-raise:#F7F3E8;
+    --rule:#C8BB9C;
+    --chalk:#1B2432;
+    --slate:#4D5968;
+    --brass:#755B0D;
+    --brass-dim:#766018;
+    --verdigris:#2C6B59;
+    --struck:#DCD3BC;
+  }
+}
+:root[data-theme="light"]{
+  --ink:#EFE9DA;
+  --ink-deep:#E4DCC8;
+  --ink-raise:#F7F3E8;
+  --rule:#C8BB9C;
+  --chalk:#1B2432;
+  --slate:#4D5968;
+  --brass:#755B0D;
+  --brass-dim:#766018;
+  --verdigris:#2C6B59;
+  --struck:#DCD3BC;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--chalk);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{padding-inline:var(--gut);max-width:1180px;margin-inline:auto}
+.col{max-width:var(--measure)}
+p{margin:0 0 1.15em}
+a{color:var(--brass);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--chalk)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+em{font-style:italic}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---- masthead ---- */
+.mast{padding-block:clamp(28px,5vw,44px) 0;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.mark{font-family:var(--display);font-size:20px;letter-spacing:.06em}
+.mark span{color:var(--brass)}
+.skip{position:absolute;left:20px;top:-100px;background:var(--ink);padding:10px;z-index:2}
+.skip:focus{top:10px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:24px}
+.hero-actions a{display:inline-block}
+.testnet{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--verdigris)}
+.mast nav{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--slate)}
+.mast nav a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.mast nav a:hover{color:var(--chalk);border-bottom-color:var(--brass)}
+.mast nav a.live{color:var(--brass);display:inline-flex;align-items:center;gap:7px}
+.mast nav a.live::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--verdigris);box-shadow:0 0 0 3px color-mix(in srgb,var(--verdigris) 22%,transparent);
+}
+
+/* ---- hero ---- */
+.hero{padding-block:clamp(40px,8vw,84px) clamp(32px,6vw,56px)}
+.greek{font-family:var(--display);font-size:15px;color:var(--brass-dim);letter-spacing:.14em;margin:0 0 18px}
+h1{font-size:clamp(42px,8vw,88px);line-height:.96;letter-spacing:-.015em}
+h1 .it{font-style:italic;color:var(--brass)}
+.lede{font-size:clamp(18px,2.4vw,21px);color:var(--slate);max-width:52ch;margin-top:26px;line-height:1.6}
+.lede strong{color:var(--chalk);font-weight:500}
+
+/* ---- the asterism plate ---- */
+.plate{
+  margin-top:clamp(36px,6vw,56px);
+  background:var(--ink-deep);
+  border:1px solid var(--rule);
+  padding:clamp(22px,4vw,38px);
+}
+.plate-cap{font-size:13.5px;color:var(--slate);margin:20px 0 0;max-width:68ch;line-height:1.55}
+.plate-cap b{color:var(--chalk);font-weight:500}
+svg{display:block;max-width:100%;height:auto}
+
+/* ---- sections ---- */
+section{padding-block:clamp(52px,9vw,92px)}
+.rule-top{border-top:1px solid var(--rule)}
+h2{font-size:clamp(28px,4.6vw,44px);line-height:1.08;letter-spacing:-.01em;margin-bottom:22px}
+h3{font-size:22px;margin-bottom:8px}
+.kicker{font-family:var(--display);font-style:italic;color:var(--brass);font-size:19px;margin:0 0 10px}
+
+/* ---- eratosthenes: three works ---- */
+.works{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:36px}
+@media(min-width:760px){.works{grid-template-columns:repeat(3,1fr)}}
+.work{background:var(--ink);padding:26px 24px 28px}
+.work h3{font-size:20px;color:var(--chalk)}
+.work .gk{font-family:var(--display);font-style:italic;color:var(--brass-dim);font-size:15px;margin:0 0 14px}
+.work p{font-size:15px;color:var(--slate);line-height:1.6;margin-bottom:0}
+.work .here{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:14px;color:var(--chalk)}
+.work .here b{color:var(--brass);font-weight:500}
+
+/* ---- sieve ---- */
+.sieve-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.btn{
+  font-family:var(--body);font-size:14.5px;font-weight:500;
+  background:transparent;color:var(--brass);
+  border:1px solid var(--brass-dim);padding:9px 18px;cursor:pointer;
+}
+.btn:hover{background:var(--brass);color:var(--ink-deep);border-color:var(--brass)}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn[disabled]:hover{background:transparent;color:var(--brass)}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));
+  gap:3px;margin-top:6px;
+}
+.cell{
+  font-family:var(--mono);font-size:11.5px;font-variant-numeric:tabular-nums;
+  aspect-ratio:1;display:grid;place-items:center;
+  background:var(--ink-raise);color:var(--slate);
+  border:1px solid transparent;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.cell.struck{background:var(--struck);color:var(--slate);text-decoration:line-through}
+.cell.survivor{background:var(--ink-deep);color:var(--brass);border-color:var(--brass-dim)}
+.cell.hit{background:var(--brass);color:var(--ink-deep);border-color:var(--brass)}
+.cell.seed{background:var(--verdigris);color:var(--ink-deep);border-color:var(--verdigris)}
+.readout{
+  font-family:var(--mono);font-size:13.5px;color:var(--slate);
+  margin-top:18px;min-height:3.2em;line-height:1.6;
+}
+.readout b{color:var(--chalk);font-weight:500}
+.readout .em{color:var(--brass)}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+/* ---- pattern facts ---- */
+.facts{display:grid;gap:26px;margin-top:34px}
+@media(min-width:720px){.facts{grid-template-columns:1fr 1fr;gap:34px 48px}}
+.fact h3{font-size:19px;color:var(--chalk);margin-bottom:6px;font-family:var(--display)}
+.fact p{font-size:15.5px;color:var(--slate);margin-bottom:0}
+.fact .num{font-family:var(--mono);color:var(--brass);font-size:15px}
+
+/* ---- cost meter ---- */
+.meter{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:34px}
+@media(min-width:680px){.meter{grid-template-columns:1fr 1fr}}
+.m{background:var(--ink);padding:24px 24px 26px}
+.mv{font-family:var(--mono);font-size:clamp(26px,4vw,34px);color:var(--brass);line-height:1;font-variant-numeric:tabular-nums}
+.mk{font-family:var(--display);font-style:italic;color:var(--slate);font-size:16px;margin:8px 0 12px}
+.m p{font-size:14.5px;color:var(--slate);margin:0;line-height:1.6}
+.m p b{color:var(--chalk);font-weight:500}
+.m .mono{color:var(--chalk)}
+
+/* ---- split: two lanes ---- */
+.lanes{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:34px}
+@media(min-width:780px){.lanes{grid-template-columns:3fr 7fr}}
+.lane{background:var(--ink);padding:26px 24px}
+.lane .pct{font-family:var(--display);font-size:clamp(40px,7vw,64px);line-height:1;margin-bottom:6px}
+.lane.consensus .pct{color:var(--brass)}
+.lane.science .pct{color:var(--verdigris)}
+.lane h3{font-size:18px;margin-bottom:8px}
+.lane p{font-size:15px;color:var(--slate);margin-bottom:0}
+.lane p + p{margin-top:.9em}
+
+/* ---- escrow figure ---- */
+.escrow{margin-top:34px;border:1px solid var(--rule);background:var(--ink-deep);padding:clamp(20px,3.5vw,30px)}
+
+/* ---- run ---- */
+pre{
+  font-family:var(--mono);font-size:13.5px;line-height:1.75;
+  background:var(--ink-deep);border:1px solid var(--rule);
+  padding:20px 22px;overflow-x:auto;margin:0 0 16px;
+  color:var(--chalk);
+}
+pre .c{color:var(--slate)}
+pre .p{color:var(--verdigris)}
+.spec{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--rule)}
+.spec div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.spec dt{color:var(--slate)}
+.spec dd{margin:0;font-family:var(--mono);color:var(--chalk);text-align:right}
+
+/* ---- footer ---- */
+footer{border-top:1px solid var(--rule);padding-block:38px 56px;color:var(--slate);font-size:14px}
+footer p{max-width:62ch}
+.foot-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.foot-links{display:flex;flex-direction:column;gap:9px;font-size:14.5px}
+.foot-links a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.foot-links a:hover{border-bottom-color:var(--brass)}
+.sig{font-family:var(--display);font-style:italic;color:var(--brass-dim);font-size:16px}
+@media(max-width:520px){.spec div{flex-direction:column;gap:3px}.spec dd{text-align:left;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="mark">catasterism<span>.</span></div>
+    <nav aria-label="Main navigation">
+      <a href="#eratosthenes">Eratosthenes</a>
+      <a href="#sieve">The sieve</a>
+      <a href="#pattern">The pattern</a>
+      <a href="#cost">What it costs</a>
+      <a href="#science">The science lane</a>
+      <a href="#run">Run a node</a>
+      <a class="live" href="https://explorer.catasterism.xyz">Explorer</a>
+    </nav>
+  </header>
+
+  <main id="main">
+  <div class="hero">
+    <p class="greek">καταστερισμός — a placing among the stars</p>
+    <h1>The sieve that finds<br>them is <span class="it">his</span> too.</h1>
+    <p class="lede">Eratosthenes catalogued the constellations and invented the method for
+      finding prime numbers. Twenty-two centuries later, a small C program runs
+      <strong>his sieve</strong> on machines that would otherwise be idle, looking for
+      <strong>constellations made of primes</strong> — and pays for the search in the
+      coin it mines.</p>
+    <p class="testnet">LIVE TESTNET · EXPERIMENTAL · TEST COINS HAVE NO MONETARY VALUE</p>
+    <div class="hero-actions">
+      <a class="btn" href="https://explorer.catasterism.xyz/">Explore the live chain ↗</a>
+      <a href="https://github.com/craigderington/constella">Read the source</a>
+    </div>
+
+    <div class="plate">
+      <svg viewBox="0 0 760 200" role="img" aria-label="The prime sextuplet pattern: six points at offsets 0, 4, 6, 10, 12 and 16, with gaps of 4, 2, 4, 2 and 4 between them.">
+        <defs>
+          <radialGradient id="glow">
+            <stop offset="0" stop-color="var(--brass)" stop-opacity=".55"/>
+            <stop offset="1" stop-color="var(--brass)" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- connecting line -->
+        <line x1="60" y1="96" x2="700" y2="96" stroke="#9A7D1E" stroke-width="1" stroke-dasharray="2 4"/>
+
+        <!-- gap braces above -->
+        <g fill="var(--slate)" font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle">
+          <text x="140" y="58">4</text>
+          <text x="260" y="58">2</text>
+          <text x="340" y="58">4</text>
+          <text x="460" y="58">2</text>
+          <text x="580" y="58">4</text>
+        </g>
+        <g stroke="var(--rule)" stroke-width="1">
+          <path d="M60 70 L60 78 M220 70 L220 78 M60 74 L220 74" fill="none"/>
+          <path d="M220 70 L220 78 M300 70 L300 78 M220 74 L300 74" fill="none"/>
+          <path d="M300 70 L300 78 M460 70 L460 78 M300 74 L460 74" fill="none"/>
+          <path d="M460 70 L460 78 M540 70 L540 78 M460 74 L540 74" fill="none"/>
+          <path d="M540 70 L540 78 M700 70 L700 78 M540 74 L700 74" fill="none"/>
+        </g>
+
+        <!-- stars -->
+        <g>
+          <circle cx="60"  cy="96" r="26" fill="url(#glow)"/>
+          <circle cx="220" cy="96" r="22" fill="url(#glow)"/>
+          <circle cx="300" cy="96" r="22" fill="url(#glow)"/>
+          <circle cx="460" cy="96" r="22" fill="url(#glow)"/>
+          <circle cx="540" cy="96" r="22" fill="url(#glow)"/>
+          <circle cx="700" cy="96" r="26" fill="url(#glow)"/>
+          <circle cx="60"  cy="96" r="6"   fill="var(--chalk)"/>
+          <circle cx="220" cy="96" r="4.5" fill="var(--chalk)"/>
+          <circle cx="300" cy="96" r="4.5" fill="var(--chalk)"/>
+          <circle cx="460" cy="96" r="4.5" fill="var(--chalk)"/>
+          <circle cx="540" cy="96" r="4.5" fill="var(--chalk)"/>
+          <circle cx="700" cy="96" r="6"   fill="var(--chalk)"/>
+        </g>
+
+        <!-- offsets below -->
+        <g fill="var(--brass)" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">
+          <text x="60"  y="132">p</text>
+          <text x="220" y="132">p+4</text>
+          <text x="300" y="132">p+6</text>
+          <text x="460" y="132">p+10</text>
+          <text x="540" y="132">p+12</text>
+          <text x="700" y="132">p+16</text>
+        </g>
+
+        <!-- share / block brackets -->
+        <g stroke="var(--rule)" stroke-width="1" fill="none">
+          <path d="M60 152 L60 160 L460 160 L460 152"/>
+          <path d="M60 172 L60 180 L700 180 L700 172"/>
+        </g>
+        <g font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="var(--slate)">
+          <text x="470" y="164">first four — a share</text>
+          <text x="700" y="196" text-anchor="end">all six — the full pattern</text>
+        </g>
+      </svg>
+
+      <p class="plate-cap">Six primes in fixed formation. The gaps never vary: <b>4, 2, 4, 2, 4</b>.
+        The current testnet accepts the first four as a share and the first five as a block.
+        All six form the full sextuplet pattern. The smallest is <span class="mono">7, 11, 13, 17, 19, 23</span> — and
+        it is the only one that does not obey the rule on the next plate.</p>
+    </div>
+  </div>
+
+  <section class="rule-top" id="eratosthenes">
+    <p class="kicker">Cyrene, c. 276 BCE — Alexandria, c. 194 BCE</p>
+    <h2>A librarian who measured<br>the world with a shadow.</h2>
+    <div class="col">
+      <p>Eratosthenes ran the Library of Alexandria. His rivals nicknamed him <em>Beta</em> —
+        second-best at everything, never first at one thing. The joke has not aged well. Three
+        of the things he was second-best at are, between them, this entire project.</p>
+    </div>
+
+    <div class="works">
+      <div class="work">
+        <h3>The Sieve</h3>
+        <p class="gk">κόσκινον Ἐρατοσθένους</p>
+        <p>Write the numbers out. Strike every multiple of two, then of three, then of five.
+          Continue through the primes up to the square root of your limit. The unstruck numbers
+          greater than one are prime — a simple idea that still underlies modern sieves.</p>
+        <p class="here"><b>Here:</b> a wheel built from 2·3·5·7 eliminates 77% of candidates
+          before a single primality test runs.</p>
+      </div>
+      <div class="work">
+        <h3>The Catasterismi</h3>
+        <p class="gk">Καταστερισμοί</p>
+        <p>A catalogue of the constellations and the myths that put them there — a
+          <em>catasterism</em> is the act of placing a figure permanently into the sky.
+          The surviving work is traditionally attributed to Eratosthenes.</p>
+        <p class="here"><b>Here:</b> the project's name, and its unit of work. Every accepted
+          find is fixed in the chain the way a figure is fixed in the sky.</p>
+      </div>
+      <div class="work">
+        <h3>The Measurement</h3>
+        <p class="gk">περὶ τῆς ἀναμετρήσεως τῆς γῆς</p>
+        <p>At noon on the solstice the sun stood directly over a well at Syene. At Alexandria,
+          it did not — it cast a shadow of about 7.2°. From that angle and one road distance he
+          computed the circumference of the Earth.</p>
+        <p class="here"><b>Here:</b> the method. Small idle observations, carefully combined,
+          answer a question far larger than any one of them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rule-top" id="sieve">
+    <h2>Run his sieve.</h2>
+    <div class="col">
+      <p>Below are the numbers 1 to 210. Strike the multiples of 2, 3, 5 and 7 and what survives
+        shows the first stages of his sieve. Then remove the four small primes themselves and
+        include 1: the remaining 48 residues form a <em>wheel</em> for skipping multiples.
+        A wheel survivor can still be composite. Every prime sextuplet above 7 starts at
+        one specific residue in this wheel.</p>
+    </div>
+
+    <div class="plate">
+      <div class="sieve-head">
+        <div class="readout" id="readout" aria-live="polite">Press run. The strikes follow Eratosthenes' order: smallest surviving number first.</div>
+        <button class="btn" id="sieve-run" type="button">Run the sieve</button>
+      </div>
+      <div class="grid" id="grid" role="img" aria-label="A grid of the numbers 1 to 210, used to demonstrate the Sieve of Eratosthenes."></div>
+    </div>
+  </section>
+
+  <section class="rule-top" id="pattern">
+    <h2>What the node is<br>actually looking for.</h2>
+    <div class="col">
+      <p>A prime constellation is a set of primes in fixed relative positions. This one has six
+        members and a span of sixteen. They are rare, they get rarer as the numbers grow, and
+        there is no way to find one except to look.</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <h3>The wheel does the eliminating</h3>
+        <p>210 is <span class="num">2·3·5·7</span>. Only <span class="num">48</span> of the 210
+          residues are coprime to it, and a sextuplet must land on exactly one of them:
+          <span class="num">97</span>. Everything else is struck before any arithmetic happens.</p>
+      </div>
+      <div class="fact">
+        <h3>Then it is just testing</h3>
+        <p>Candidates pass through a larger sieve and then a base-2 Fermat probable-prime test.
+          Most fail before forming a constellation. Throughput depends on the processor,
+          current difficulty and available thermal headroom.</p>
+      </div>
+      <div class="fact">
+        <h3>Work is proof, not promise</h3>
+        <p>A share carries a candidate quadruplet. Each node checks it against the protocol's
+          probable-prime tests, work and linkage rules. These tests are not a mathematical
+          certificate of primality.</p>
+      </div>
+      <div class="fact">
+        <h3>It runs on the machine you have</h3>
+        <p>A small static binary with mining workers at idle scheduling priority. Memory and
+          disk use grow with chain history; validation-only nodes can run without mining.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rule-top" id="cost">
+    <p class="kicker">Idle means idle</p>
+    <h2>A small program.<br>A growing chain.</h2>
+    <div class="col">
+      <p>The executable is small; running a network still takes resources. These are current
+        testnet measurements and controls, not fixed limits on future storage, memory or
+        electricity use.</p>
+    </div>
+
+    <div class="meter">
+      <div class="m">
+        <div class="mv">≤288 KiB</div>
+        <div class="mk">the whole binary</div>
+        <p>Statically linked against <b>musl</b> and stripped. <span class="mono">ldd</span>
+          reports “not a dynamic executable” — there is no libc to install, no runtime, no
+          interpreter. The unreleased LMDB recovery candidate has a measured 288 KiB build gate; the frozen release retains its 192 KiB gate. Each architecture requires separate qualification.</p>
+      </div>
+      <div class="m">
+        <div class="mv">~110–120 MiB</div>
+        <div class="mk">observed node memory</div>
+        <p>Observed testnet container memory around 400,000 shares on 24 October 2026,
+          not a permanent requirement. History is currently retained in RAM; usage and
+          restart time grow. Explorer and PostgreSQL need separate budgets.</p>
+      </div>
+      <div class="m">
+        <div class="mv">SCHED_IDLE</div>
+        <div class="mk">and nice 19</div>
+        <p>Mining workers request Linux's idle scheduling class and lowest nice priority.
+          Duty settings and container CPU limits bound their work; mining still consumes
+          electricity and produces heat.</p>
+      </div>
+      <div class="m">
+        <div class="mv">82&#8201;°C</div>
+        <div class="mk">held, not hoped for</div>
+        <p>The default thermal target is 82 °C, with configurable limits. The controller reduces
+          mining duty as the chip warms and pauses if its sensor becomes unavailable.
+          Hosts without a trustworthy sensor can validate and relay with mining disabled.</p>
+      </div>
+    </div>
+
+
+  </section>
+
+  <section class="rule-top" id="science">
+    <p class="kicker">Thirty for the chain, seventy for the question</p>
+    <h2>Two searches.<br>One reward budget.</h2>
+    <div class="col">
+      <p>Each testnet block allocates 30% of its reward to chain security and 70% to a
+        separate prime-gap search. The same node can contribute to both lanes.</p>
+    </div>
+
+    <div class="lanes">
+      <div class="lane consensus">
+        <div class="pct">30%</div>
+        <h3>The consensus lane</h3>
+        <p>Pays the miners who secure the chain, shared out by the work each one actually did
+          over the last 256 shares.</p>
+      </div>
+      <div class="lane science">
+        <div class="pct">70%</div>
+        <h3>The science lane</h3>
+        <p>Funds a search for <em>prime gaps</em> — long stretches of consecutive composite
+          numbers, the emptiest reaches between primes. A claim names a gap that nodes check under the protocol's probable-prime and
+          composite-testing rules, with a bounded verification cost. This is not a
+          certified prime-gap record.</p>
+        <p>Within the fixed search region size, payout weight increases exponentially with
+          gap length. Accepted claims in the payout window share the released reward.</p>
+      </div>
+    </div>
+
+    <div class="escrow">
+      <svg viewBox="0 0 700 190" role="img" aria-label="Illustrative science escrow: with eligible claims at every block, the retained balance approaches 315 test coins and payouts approach 35 per block.">
+        <g stroke="var(--rule)" stroke-width="1">
+          <line x1="52" y1="150" x2="672" y2="150"/>
+          <line x1="52" y1="26" x2="52" y2="150"/>
+        </g>
+        <line x1="52" y1="52" x2="672" y2="52" stroke="var(--verdigris)" stroke-width="1" stroke-dasharray="3 5"/>
+        <path d="M52 150 C 140 92, 210 62, 300 55 C 400 50, 520 52, 672 52"
+              fill="none" stroke="var(--verdigris)" stroke-width="2"/>
+        <g fill="var(--slate)" font-family="IBM Plex Mono, monospace" font-size="11">
+          <text x="44" y="56" text-anchor="end">315</text>
+          <text x="44" y="154" text-anchor="end">0</text>
+          <text x="52" y="170">block 1</text>
+          <text x="300" y="170" text-anchor="middle">later blocks</text>
+          <text x="672" y="170" text-anchor="end">onward</text>
+        </g>
+        <g fill="var(--verdigris)" font-family="IBM Plex Sans, sans-serif" font-size="12.5">
+          <text x="316" y="42">with eligible claims at every block</text>
+        </g>
+        <circle cx="300" cy="55" r="3.5" fill="var(--verdigris)"/>
+      </svg>
+      <p class="plate-cap">Each block adds <b>35 test coins</b> to the science escrow. When eligible claims
+        exist, a tenth of its balance is released. With claims at every block, the retained
+        balance approaches <b>315</b> and the payout approaches <b>35 per block</b>.
+        Without eligible claims, funds accumulate until a later payout.</p>
+    </div>
+  </section>
+
+  <section class="rule-top" id="run">
+    <h2>Run a node.</h2>
+    <div class="col">
+      <p>The project is in an extended testnet campaign. Start with the source and setup
+        instructions; mining needs a real temperature sensor, while a validation-only node
+        can follow the chain without one. Test coins have no monetary value.</p>
+      <p><a href="https://github.com/craigderington/constella#readme">Source and node setup on GitHub ↗</a></p>
+      <p>At the four-second target, a year adds about 7.9 million shares. Disk-backed
+        history, bounded memory caches and faster verified restart are still development
+        work. Mainnet requires measured capacity and security review. Testnet will remain
+        a separate network for testing after mainnet launches.</p>
+      <p>You can inspect the live chain before installing anything. The Explorer serves
+        HTML to a browser and a text dashboard to a terminal:</p>
+    </div>
+
+    <pre tabindex="0" aria-label="Terminal command to inspect the testnet"><span class="c"># inspect the live testnet</span>
+curl -fsS https://explorer.catasterism.xyz/</pre>
+
+    <div class="col">
+      <p>The <a href="https://explorer.catasterism.xyz">explorer</a> is a separate Go
+        implementation that follows a node and re-derives the entire chain from scratch — the
+        work, the linkage, the commitments, the balances. It never trusts the node's arithmetic.
+        If the two ever disagree, the dashboard says so on its first line.</p>
+    </div>
+
+    <dl class="spec">
+      <div><dt>Constellation</dt><dd>p, p+4, p+6, p+10, p+12, p+16</dd></div>
+      <div><dt>Share / block</dt><dd>quadruplet / quintuplet (testnet)</dd></div>
+      <div><dt>Share spacing</dt><dd>4 s target</dd></div>
+      <div><dt>Payout</dt><dd>PPLNS over 256 shares</dd></div>
+      <div><dt>Reward split</dt><dd>30% chain · 70% science</dd></div>
+      <div><dt>Recovery candidate node</dt><dd>≤288 KiB, static, musl</dd></div>
+      <div><dt>Memory and storage</dt><dd>grow with retained history; long-term capacity work remains open</dd></div>
+      <div><dt>Network</dt><dd>testnet v5 · 2094b0868a27b032</dd></div>
+    </dl>
+  </section>
+
+  </main>
+  <footer>
+    <div class="foot-top">
+      <div>
+        <p>Catasterism is experimental software on a test network. Coins have no value, the
+          parameters may change, and the chain may be reset during testing.</p>
+        <p>Created by Craig Derington · <a href="https://github.com/craigderington">GitHub profile</a></p>
+      </div>
+      <div class="foot-links">
+        <a href="https://explorer.catasterism.xyz">Chain explorer</a>
+        <a href="https://stats.catasterism.xyz">Network stats</a>
+        <a href="https://github.com/craigderington/constella">Source code</a>
+        <a href="#sieve">The sieve</a>
+      </div>
+    </div>
+    <p class="sig">οὐδὲν ἐκ τοῦ μηδενός — nothing comes from nothing.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var N = 210, PRIMES = [2,3,5,7];
+  var grid = document.getElementById('grid');
+  var readout = document.getElementById('readout');
+  var btn = document.getElementById('sieve-run');
+  var cells = [], running = false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (var i = 1; i <= N; i++){
+    var c = document.createElement('div');
+    c.className = 'cell';
+    c.textContent = i;
+    grid.appendChild(c);
+    cells.push(c);
+  }
+  var at = function(n){ return cells[n-1]; };
+
+  function reset(){
+    for (var i = 0; i < cells.length; i++) cells[i].className = 'cell';
+    readout.innerHTML = 'Press run. The strikes follow Eratosthenes’ order: smallest surviving number first.';
+  }
+
+  function say(html){ readout.innerHTML = html; }
+
+  function wait(ms){
+    return new Promise(function(res){ setTimeout(res, reduce ? 0 : ms); });
+  }
+
+  async function strike(p){
+    at(p).className = 'cell seed';
+    say('Striking every multiple of <span class="em">' + p + '</span>. ' +
+        'The number itself survives — nothing below it divided it.');
+    await wait(560);
+    for (var m = p * 2; m <= N; m += p){
+      var cell = at(m);
+      if (cell.classList.contains('struck')) continue;
+      cell.className = 'cell hit';
+      await wait(reduce ? 0 : 14);
+      cell.className = 'cell struck';
+    }
+    at(p).className = 'cell survivor';
+    await wait(320);
+  }
+
+  async function run(){
+    if (running) return;
+    running = true; btn.disabled = true; btn.textContent = 'Running…';
+    reset();
+    await wait(240);
+
+    at(1).className = 'cell struck';
+    say('One is struck first: it is not prime, and it divides everything.');
+    await wait(700);
+
+    for (var i = 0; i < PRIMES.length; i++) await strike(PRIMES[i]);
+
+    // Convert the partial prime sieve into a wheel: 1 is coprime to 210;
+    // 2, 3, 5 and 7 are not. Composite residues such as 121 may survive.
+    say('Now form the wheel: include 1, and remove 2, 3, 5 and 7 themselves.');
+    await wait(700);
+    at(1).className = 'cell survivor';
+    for (var j = 0; j < PRIMES.length; j++) at(PRIMES[j]).className = 'cell struck';
+    var survivors = [];
+    for (var n = 1; n <= N; n++){
+      if (!at(n).classList.contains('struck')){
+        at(n).className = 'cell survivor';
+        survivors.push(n);
+      }
+    }
+    await wait(420);
+
+    var c97 = at(97);
+    c97.className = 'cell seed';
+    say('<b>' + survivors.length + ' of 210 survive.</b> Those are the residues coprime to ' +
+        '2·3·5·7. Some are composite; this is a wheel, not a list of primes. ' +
+        'This miner searches exactly one of them: <span class="em">97</span>.');
+
+    btn.disabled = false; btn.textContent = 'Run it again';
+    running = false;
+  }
+
+  btn.addEventListener('click', function(){ run(); });
+
+  /* show the finished state at rest, so the page is never a blank grid */
+  (function seedRest(){
+    for (var i = 0; i < PRIMES.length; i++){
+      var p = PRIMES[i];
+      for (var m = p; m <= N; m += p) at(m).className = 'cell struck';
+    }
+    for (var n = 1; n <= N; n++){
+      if (!at(n).classList.contains('struck')) at(n).className = 'cell survivor';
+    }
+    at(97).className = 'cell seed';
+    say('48 wheel residues survive. Press run to see how the sieve becomes the wheel.');
+  })();
+})();
+</script>
+
+</body>
+</html>

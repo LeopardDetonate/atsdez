@@ -1,0 +1,18 @@
+{
+  "network": "testnet-recovery-1",
+  "c_profile": 5,
+  "go_tags": "protocolv5,recoverytestnet",
+  "wallet_feature": "recovery-testnet",
+  "protocol_version": 5,
+  "chain_id": "743c9132822e62ea",
+  "wire_magic": "52355443",
+  "marker": 7,
+  "block_k": 5,
+  "genesis_bits": 384,
+  "genesis_time": 1793577600,
+  "genesis_id": "822b4a2cc785891d30036f04d9827930d0237d493f253b6fe22a0310ce0c974b",
+  "chain_file": "shares.testnet-recovery-1",
+  "bootstrap": "explorer.catasterism.xyz:7044",
+  "explorer": "",
+  "mainnet_approved": false
+}

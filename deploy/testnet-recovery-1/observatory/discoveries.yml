@@ -1,0 +1,7 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# Overlay on the original recovery Compose project. Only replace Explorer.
+services:
+  explorer:
+    image: ${OBS_EXPLORER_IMAGE:?use the verified Observatory release}
+    environment:
+      EXPLORER_OBSERVATORY: '1'

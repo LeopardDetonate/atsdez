@@ -1,0 +1,11 @@
+[Unit]
+Description=Check recovery testnet storage every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Persistent=true
+Unit=constella-recovery-storage.service
+
+[Install]
+WantedBy=timers.target

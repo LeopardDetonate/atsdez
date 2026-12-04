@@ -1,0 +1,97 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+constella
+test_constella
+constella-data/
+constella-explorer
+/constella-wallet-core
+/wallet/tests/peer-test
+/wallet/tests/chain-test
+__pycache__/
+thermal_sim
+gate_snapshot
+test_chain_storage
+bench_ledger
+constella-*-v4
+constella-*-v5
+constella-data-*/
+web_session.txt
+.env
+.env.*
+!.env.example
+*.env
+*.key
+peers.dat
+test_peer_budget
+test_node_work
+test_ledger_incremental
+
+# Local agent guidance. Public documentation and regression tests belong in Git.
+AGENTS.md
+agents.md
+CLAUDE.md
+claude.md
+
+# Publish the generic testnet profile and checkpoint tools, not host-specific
+# configurations, historical deployment bundles, private env files or evidence.
+/deploy/*
+!/deploy/public-testnet/
+!/deploy/testnet-recovery-1/
+!/deploy/monitoring/
+/deploy/monitoring/*
+!/deploy/monitoring/checkpoint_client.c
+!/deploy/monitoring/checkpoint_fixture.c
+!/deploy/monitoring/checkpoint.py
+!/deploy/monitoring/test_checkpoint.py
+
+# Generated audit/run evidence is retained locally, not versioned.
+**/evidence/
+*-evidence.json
+*-evidence.js
+evidence-*.json
+
+# Local one-off Mini mining ramp and its companion test.
+/deploy/testnet-v5/mini-duty-ramp.py
+/deploy/testnet-v5/test_mini_duty_ramp.py
+
+# Native wallet build output
+/wallet/target/
+/deploy/monitoring/checkpoint-client
+/deploy/monitoring/checkpoint-fixture
+/dist/
+/release/local/
+/test_recovery_store
+/test_recovery_node
+/constella-recovery
+/recovery-audit
+
+/constella-testnet-recovery-1
+/constella-recovery-testnet-1
+/constella-explorer-testnet-recovery-1
+/target-recovery-1/
+/wallet/target-recovery-1/
+
+/checkpoint-client-recovery-1
+/wallet/target-mainnet/
+/constella-recovery-mainnet-v5
+/checkpoint-client-mainnet-v5
+/test_state_tree
+/bench_state_tree
+/test_ledger_disk
+/constella-state-dev
+/constella-state-dev-mainnet
+/disk-ledger-audit-mainnet
+/constella-state-explorer-dev
+/constella-state-explorer-dev-mainnet
+!/deploy/mainnet/
+
+# Local rendered documents and visual QA; source stays in docs/.
+/output/
+/tmp/
+# Homelab-specific native QA transport; reports and runner stay local.
+/tools/qualify-mainnet-arm64.py
+# Optional local telemetry build and test helper.
+/constella-testnet-recovery-1-observe
+/constella-observatory
+/tests/observe-probe
+/test_observe
+/test_observe_network

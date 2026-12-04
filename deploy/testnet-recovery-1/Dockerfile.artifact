@@ -1,0 +1,12 @@
+# Run from a verified release packet root; no compiler or network is needed.
+FROM scratch
+ARG ARTIFACT_DIR=arm64
+COPY ${ARTIFACT_DIR}/constella-testnet-recovery-1 /constella
+COPY LICENSE THIRD_PARTY_NOTICES.md /licenses/
+COPY licenses/ /licenses/
+LABEL org.opencontainers.image.version="testnet-recovery-1-20261102" \
+      org.constella.chain="743c9132822e62ea"
+EXPOSE 7044
+VOLUME ["/data"]
+ENV CONSTELLA_DATA=/data CONSTELLA_PORT=7044 CONSTELLA_MINE=0
+ENTRYPOINT ["/constella"]

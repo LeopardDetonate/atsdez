@@ -1,0 +1,18 @@
+# Explicit operator opt-in after matching new-network checkpoints.
+# The host publishes REAL temperatures; absent/stale input holds mining.
+services:
+  node:
+    environment:
+      CONSTELLA_MINE: '1'
+      CONSTELLA_ADDR: '${MINING_ADDRESS:?set the new backed-up wallet public address}'
+      CONSTELLA_THREADS: '2'
+      CONSTELLA_DUTY: '75'
+      CONSTELLA_TEMP_MAX: '${TEMP_MAX:-80}'
+      CONSTELLA_BATTERY_PAUSE: '1'
+      CONSTELLA_TEMP_FILE: /thermal/mining_cpu_millidegrees
+    volumes:
+      - type: bind
+        source: '${THERMAL_DIRECTORY:?set the dedicated real-sensor directory}'
+        target: /thermal
+        read_only: true
+        bind: {create_host_path: false}

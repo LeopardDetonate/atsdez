@@ -1,0 +1,79 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Prelaunch staging/operator template. Craig alone operates production.
+# Requires separately approved frozen mainnet artifacts and a dedicated budget.
+name: constella-mainnet-v5
+x-runtime: &runtime
+  restart: unless-stopped
+  stop_grace_period: 60s
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
+services:
+  node:
+    <<: *runtime
+    image: ${MAINNET_NODE_IMAGE:?set the exact frozen local image ID}
+    pull_policy: never
+    cpus: 0.50
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 32
+    read_only: true
+    tmpfs: ['/tmp:size=16m,mode=1777']
+    environment:
+      CONSTELLA_DATA: /data
+      CONSTELLA_PORT: '7045'
+      CONSTELLA_MINE: '0'
+      CONSTELLA_DUTY: '0'
+      CONSTELLA_PRIVATE_NET: '0'
+      CONSTELLA_PEERS: '${MAINNET_PEERS:?set independently hosted approved mainnet peers}'
+      CONSTELLA_ADVERTISE: '${MAINNET_ADVERTISE:-}'
+    ports: ['${MAINNET_P2P_BIND:-127.0.0.1}:7045:7045']
+    volumes: [mainnet-node-data:/data]
+    networks: [mainnet-p2p]
+  postgres:
+    <<: *runtime
+    image: postgres:16-alpine@sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36
+    pull_policy: never
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    cpus: 0.25
+    mem_limit: 384m
+    memswap_limit: 384m
+    pids_limit: 128
+    environment:
+      POSTGRES_USER: constella
+      POSTGRES_DB: explorer_mainnet_v5
+      POSTGRES_PASSWORD: '${MAINNET_DB_PASSWORD:?set a new private password}'
+    command: [postgres, -c, max_connections=40, -c, shared_buffers=64MB]
+    volumes: [mainnet-pgdata:/var/lib/postgresql/data]
+    networks: [mainnet-database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U constella -d explorer_mainnet_v5']
+      interval: 2s
+      timeout: 3s
+      retries: 60
+  explorer:
+    <<: *runtime
+    image: ${MAINNET_EXPLORER_IMAGE:?set exact frozen local image ID}
+    pull_policy: never
+    cpus: 0.50
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    pids_limit: 128
+    read_only: true
+    tmpfs: ['/tmp:size=16m,mode=1777']
+    environment:
+      GOMAXPROCS: '1'
+      GOMEMLIMIT: 1152MiB
+      EXPLORER_NODE: node:7045
+      EXPLORER_HTTP: ':3071'
+      EXPLORER_DB: 'postgres://constella:${MAINNET_DB_PASSWORD:?set password}@postgres:5432/explorer_mainnet_v5?sslmode=disable'
+    ports: ['127.0.0.1:3073:3071']
+    networks: [mainnet-p2p, mainnet-database]
+    depends_on:
+      postgres: {condition: service_healthy}
+networks:
+  mainnet-p2p: {}
+  mainnet-database: {internal: true}
+volumes:
+  mainnet-node-data: {name: constella-mainnet-v5-node-data}
+  mainnet-pgdata: {name: constella-mainnet-v5-pgdata}

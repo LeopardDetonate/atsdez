@@ -1,0 +1,28 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# A fresh homelab/second-host peer. Start as a validator before enabling mining.
+name: constella-recovery-1-peer
+services:
+  node:
+    image: ${NODE_IMAGE:?load the matching architecture's frozen image}
+    pull_policy: never
+    restart: 'no'
+    stop_grace_period: 60s
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ['/tmp:size=16m,mode=1777']
+    cpus: 1
+    mem_limit: 1g
+    memswap_limit: 1g
+    pids_limit: 64
+    environment:
+      CONSTELLA_DATA: /data
+      CONSTELLA_PORT: '7044'
+      CONSTELLA_MINE: '0'
+      CONSTELLA_PEERS: '${BOOTSTRAP:?set the new cloud endpoint on port 7044}'
+      CONSTELLA_PRIVATE_NET: '0'
+    ports: ['127.0.0.1:7044:7044']
+    volumes: [node-data:/data]
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
+volumes:
+  node-data: {name: constella-recovery-1-peer-node-data}

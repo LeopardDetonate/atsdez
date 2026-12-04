@@ -1,0 +1,37 @@
+[package]
+name = "constella-wallet"
+version = "0.3.1"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/craigderington/constella"
+rust-version = "1.88"
+
+[features]
+default = ["embedded-core"]
+embedded-core = []
+recovery-testnet = []
+mainnet = ["dep:bech32"]
+
+[dependencies]
+anyhow = "1.0"
+base64 = "0.22"
+bech32 = { version = "0.12", optional = true }
+time = { version = "0.3", features = ["formatting"] }
+clap = { version = "4.6", features = ["derive"] }
+crossterm = "0.29"
+libc = "0.2"
+ratatui = "0.30.2"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+serde_json = "1.0"
+tempfile = "3.27"
+url = "2.5.9"
+zeroize = "1.9"
+
+[build-dependencies]
+cc = "1.4"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

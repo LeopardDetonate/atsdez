@@ -1,0 +1,32 @@
+{
+  "version": "0.9.37",
+  "tag": "LMDB_0.9.37",
+  "commit": "ff3f48f7ba57ed482567ed23b0019c5eabada293",
+  "repository": "https://git.openldap.org/openldap/openldap.git",
+  "files": {
+    "mdb.c": {
+      "sha256": "5db0a5422694a1dbf2e98fb7b06372293e700000a9ec26911ee951de521f9396",
+      "git_blob": "d81cf2104f338f696ba67750abc5fb80cd4a2481"
+    },
+    "midl.c": {
+      "sha256": "91110543f2e84c516188c1e3960b1f504e1c60a4766027a782349c000276ca93",
+      "git_blob": "b0ea5383b2884a09fea4e8e172fdf2aa7041e467"
+    },
+    "lmdb.h": {
+      "sha256": "b93f1d27055e722437a6ea396dbc25c34ba66dc15ec12db2eb48f916cde4f0b8",
+      "git_blob": "f2f166d8dada5ba4a32a45ae214171be3bbfafb2"
+    },
+    "midl.h": {
+      "sha256": "cef8236dc7dce9b5346d212d31e8330f9158bacabe270b14ab1e99745db118c6",
+      "git_blob": "f3fdf1663da51bf3cb8b0291cd0dd47ec5b47c09"
+    },
+    "LICENSE": {
+      "sha256": "310fe25c858a9515fc8c8d7d1f24a67c9496f84a91e0a0e41ea9975b1371e569",
+      "git_blob": "05ad7571e448b9d83ead5d4691274d9484574714"
+    },
+    "CHANGES": {
+      "sha256": "53f9e0f9d1dc6a9efc9c2c55af2e13a48dd596064eb274b0e3047d51f18b7e18",
+      "git_blob": "caeb4b81f4f7c81ace3685f77eac3a8796f2b831"
+    }
+  }
+}

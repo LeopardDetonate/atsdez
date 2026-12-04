@@ -1,0 +1,75 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# Craig runs this profile. Never attach historical v5 volumes.
+name: constella-recovery-1
+x-runtime: &runtime
+  restart: unless-stopped
+  stop_grace_period: 60s
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
+services:
+  node:
+    <<: *runtime
+    image: ${NODE_IMAGE:?run operate.py init first}
+    pull_policy: never
+    cpus: 0.50
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 32
+    read_only: true
+    tmpfs: ['/tmp:size=16m,mode=1777']
+    environment:
+      CONSTELLA_DATA: /data
+      CONSTELLA_PORT: '7044'
+      CONSTELLA_MINE: '0'
+      CONSTELLA_PRIVATE_NET: '0'
+      CONSTELLA_PEERS: '${NODE_PEERS:-}'
+      CONSTELLA_ADVERTISE: '${NODE_ADVERTISE:-}'
+    ports: ['${P2P_BIND:-127.0.0.1}:7044:7044']
+    volumes: [node-data:/data]
+    networks: [p2p]
+  postgres:
+    <<: *runtime
+    image: ${POSTGRES_IMAGE:?run operate.py init first}
+    pull_policy: never
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    cpus: 0.25
+    mem_limit: 384m
+    memswap_limit: 384m
+    pids_limit: 128
+    environment:
+      POSTGRES_USER: constella
+      POSTGRES_DB: explorer_recovery_1
+      POSTGRES_PASSWORD: '${RECOVERY_DB_PASSWORD:?set a new private hex password}'
+    command: [postgres, -c, max_connections=40, -c, shared_buffers=64MB]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U constella -d explorer_recovery_1']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  explorer:
+    <<: *runtime
+    image: ${EXPLORER_IMAGE:?run operate.py init first}
+    pull_policy: never
+    cpus: 0.50
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    pids_limit: 128
+    read_only: true
+    tmpfs: ['/tmp:size=16m,mode=1777']
+    environment:
+      EXPLORER_NODE: node:7044
+      EXPLORER_DB: 'postgres://constella:${RECOVERY_DB_PASSWORD:?set password}@postgres:5432/explorer_recovery_1?sslmode=disable'
+      EXPLORER_HTTP: ':3071'
+    ports: ['127.0.0.1:3072:3071']
+    networks: [p2p, database]
+    depends_on:
+      postgres: {condition: service_healthy}
+networks:
+  p2p: {}
+  database: {internal: true}
+volumes:
+  node-data: {name: constella-recovery-1-node-data}
+  pgdata: {name: constella-recovery-1-pgdata}

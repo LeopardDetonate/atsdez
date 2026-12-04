@@ -1,0 +1,34 @@
+{
+  "network": "mainnet-v5",
+  "status": "queued_for_storage_redesign",
+  "c_profile": 4,
+  "go_tags": "protocolv5,mainnet",
+  "wallet_feature": "mainnet",
+  "protocol_version": 5,
+  "chain_id": "c3a06d881699acdf",
+  "genesis_id": "d7038d69d89efe5dd79c80cecfdd61771ac146e5644e39de3e225067398cc7fa",
+  "genesis_time": 1795996800,
+  "genesis_bits": 384,
+  "wire_magic": "4d355443",
+  "marker": 6,
+  "block_k": 6,
+  "share_k": 4,
+  "chain_file": "shares.mainnet-v5",
+  "p2p_port": 7045,
+  "bootstrap": [
+    "explorer.catasterism.xyz:7045"
+  ],
+  "explorer": "https://explorer.catasterism.xyz",
+  "network_frozen": false,
+  "mainnet_approved": false,
+  "independently_audited": false,
+  "external_review_required": false,
+  "review_policy_decision": "Craig removed paid independent review as a launch prerequisite on 2026-11-20",
+  "limitations": [
+    "Craig selected fresh November 30 genesis and retained economics; exact release approval and qualification remain separate.",
+    "Port 7045 is an operator proposal; it is not part of consensus or an existing public service.",
+    "Explorer hostname and primary bootstrap selected for host reuse; mainnet endpoints are not yet commissioned and a second bootstrap path remains open.",
+    "Testnet history, funds, keys and receipts never migrate to mainnet."
+  ],
+  "launch_hold": "2026-12-03: Craig selected ten-year storage architecture first; existing testnet continues. Retain immutable November30 review packet; requalify affected components before a future release."
+}

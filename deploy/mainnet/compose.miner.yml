@@ -1,0 +1,50 @@
+# Standalone physical Linux miner project. Never combine with cloud compose.yml.
+name: constella-mainnet-v5-miner
+services:
+  node:
+    image: ${MAINNET_NODE_IMAGE:?pin the qualified native local image ID}
+    pull_policy: never
+    restart: 'no'
+    stop_grace_period: 60s
+    cpus: 1
+    mem_limit: 1g
+    memswap_limit: 1g
+    pids_limit: 64
+    read_only: true
+    tmpfs: ['/tmp:size=16m,mode=1777']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      CONSTELLA_DATA: /data
+      CONSTELLA_PORT: '7045'
+      CONSTELLA_MINE: '1'
+      CONSTELLA_PEERS: '${MAINNET_PEERS:?set approved mainnet bootstrap peers}'
+      CONSTELLA_PRIVATE_NET: '0'
+      CONSTELLA_ADDR: '${MAINNET_MINING_ADDRESS:?new backed-up mainnet public key}'
+      CONSTELLA_THREADS: '2'
+      CONSTELLA_DUTY: '${MAINNET_MINING_DUTY:-25}'
+      CONSTELLA_TEMP_MAX: '${MAINNET_TEMP_MAX:-80}'
+      CONSTELLA_BATTERY_PAUSE: '1'
+      CONSTELLA_TEMP_FILE: /thermal/mining_cpu_millidegrees
+    ports: ['127.0.0.1:7045:7045']
+    volumes: [mainnet-miner-data:/data, mainnet-miner-thermal:/thermal:ro]
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
+  temperature:
+    image: ${MAINNET_TEMP_IMAGE:?pin a qualified real-sensor helper image ID}
+    pull_policy: never
+    restart: unless-stopped
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.05
+    mem_limit: 16m
+    memswap_limit: 16m
+    pids_limit: 16
+    environment:
+      SENSOR_NAME: '${MAINNET_SENSOR_NAME:?select the genuine CPU hwmon sensor}'
+    volumes: [mainnet-miner-thermal:/thermal]
+    logging: {driver: json-file, options: {max-size: 1m, max-file: '2'}}
+volumes:
+  mainnet-miner-data: {name: constella-mainnet-v5-miner-data}
+  mainnet-miner-thermal: {name: constella-mainnet-v5-miner-thermal}

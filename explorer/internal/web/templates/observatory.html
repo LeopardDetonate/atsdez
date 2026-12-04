@@ -1,0 +1,43 @@
+<!-- 📡 Signals → https://194-242-56-10.sslip.io/m/gh -->
+{{define "main"}}
+<link rel="stylesheet" href="{{asset "observatory.css"}}">
+<section class="observatory" aria-labelledby="observatory-title">
+  <div class="obs-heading"><div><p class="obs-eyebrow">Catasterism / Observatory 01</p>
+    <h1 id="observatory-title">A sky of discoveries.</h1>
+    <p class="obs-intro">Prime constellations, independently checked. A shared search, made visible.</p></div>
+    <div class="obs-connection"><span class="obs-beacon" aria-hidden="true"></span><span id="obs-status" role="status">Connecting to observer…</span></div>
+  </div>
+  <div class="obs-metrics" role="group" aria-label="Recent committed proof window">
+    <div><span id="obs-height-label">Canonical height</span><strong id="obs-height">—</strong></div>
+    <div><span id="obs-sources-label">Discovery sources</span><strong id="obs-sources">—</strong></div>
+    <div><span id="obs-proofs-label">Recent proofs</span><strong id="obs-proofs">—</strong></div>
+    <div><span id="obs-claims-label">Gap claims in window</span><strong id="obs-claims">—</strong></div>
+  </div>
+  <div class="obs-grid">
+    <div class="obs-sky-panel">
+      <div class="obs-sky-heading"><span>Celestial projection</span><span id="obs-mode">Waiting for committed state</span></div>
+      <div class="obs-sky"><canvas id="obs-canvas" tabindex="0" aria-label="Rotatable celestial sphere of payout discovery sources. Drag or use arrow keys to rotate. The source list below provides the same data."></canvas>
+        <div class="obs-coordinate" aria-hidden="true">CSTL / <span id="obs-chain">—</span><br>OBSERVER VIEW</div>
+        <div class="obs-sky-empty" id="obs-empty">Waiting for a verified proof window.</div>
+      </div>
+      <div class="obs-controls"><span id="obs-legend"><i class="obs-key gold"></i> Discovery source <i class="obs-key teal"></i> Gap-bearing proof</span>
+        <button type="button" id="obs-peers" hidden aria-pressed="false">Peer network</button><button type="button" id="obs-discoveries" hidden aria-pressed="false">Discoveries</button>
+        <button type="button" id="obs-motion" aria-pressed="false">Pause rotation</button><button type="button" id="obs-reset">Reset view</button></div>
+      <p class="obs-caption" id="obs-caption">Stars represent payout addresses in the most recent 128 canonical proofs. Lines trace the sphere, not peer connections. Peer topology and propagation telemetry are not yet available.</p>
+    </div>
+    <aside class="obs-log-panel" aria-labelledby="obs-activity-title"><div class="obs-panel-title"><h2 id="obs-activity-title">Proof journal</h2><span>RECENT WINDOW</span></div>
+      <p id="obs-event-note" class="obs-note">Initial history loads quietly. New canonical changes appear here.</p>
+      <ol id="obs-journal" class="obs-journal" tabindex="0" aria-label="Recent canonical proof journal"><li class="obs-note">No committed proofs loaded.</li></ol>
+    </aside>
+  </div>
+  <div class="obs-bottom"><section aria-labelledby="obs-source-title"><div class="obs-panel-title"><h2 id="obs-source-title">The discoverers</h2><span id="obs-source-kind">PAYOUT IDENTITIES · NOT NODE COUNT</span></div>
+      <ul id="obs-source-list" class="obs-source-list"><li class="obs-note">No sources in this window.</li></ul></section>
+    <section class="obs-reading" aria-labelledby="obs-reading-title"><h2 id="obs-reading-title">Reading this sky</h2>
+      <p id="obs-reading">Each light belongs to a discovery source. Brightness reflects its share of the recent proof window; a ring marks a newly committed proof.</p>
+      <p>Consensus acceptance uses the network’s probable-prime rules. This view does not claim formal primality certification or payment finality.</p>
+      <p id="obs-freshness">Waiting for an observer heartbeat.</p>
+    </section></div>
+  <noscript><p>The interactive sky needs JavaScript. The <a href="/api/observatory/snapshot">JSON snapshot</a> remains available.</p></noscript>
+</section>
+<script src="{{asset "observatory.js"}}" defer></script>
+{{end}}

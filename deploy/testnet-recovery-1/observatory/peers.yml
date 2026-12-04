@@ -1,0 +1,27 @@
+# Apply AFTER discoveries.yml. Only the receiver can change this private mount.
+services:
+  explorer:
+    user: '0:0'
+    environment:
+      EXPLORER_OBSERVATORY_SOCKET: /run/observe/events.sock
+    volumes:
+      - type: volume
+        source: observation
+        target: /run/observe
+        volume: {nocopy: true}
+  node:
+    image: ${OBS_NODE_IMAGE:?use the verified Observatory release}
+    user: '0:0'
+    environment:
+      CONSTELLA_MINE: '0'
+      CONSTELLA_OBSERVE_SOCKET: /run/observe/events.sock
+    volumes:
+      - type: volume
+        source: observation
+        target: /run/observe
+        read_only: true
+        volume: {nocopy: true}
+volumes:
+  observation:
+    driver: local
+    driver_opts: {type: tmpfs, device: tmpfs, o: 'size=1m,mode=0700,nosuid,noexec,nodev'}
